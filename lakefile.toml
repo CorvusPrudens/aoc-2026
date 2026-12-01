@@ -1,0 +1,7 @@
+name = "advent26"
+version = "0.1.0"
+defaultTargets = ["advent26"]
+
+[[lean_exe]]
+name = "advent26"
+root = "Main"
