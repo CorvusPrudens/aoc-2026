@@ -5,3 +5,6 @@ defaultTargets = ["advent26"]
 [[lean_exe]]
 name = "advent26"
 root = "Main"
+
+[[lean_lib]]
+name = "Days"

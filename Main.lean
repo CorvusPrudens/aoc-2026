@@ -1,19 +1,11 @@
-import Std.Data.HashMap
 
-def readInput : IO String := do
-  IO.FS.readFile "input/day1_real.txt"
+import Days.Day1
+import Days.Day2
 
-def parse (compare : Int -> Int -> Bool) (input : String) : Int :=
-  input.split Char.isWhitespace
-    |>.filterMap String.Slice.toInt?
-    |>.fold (fun (set : Std.HashMap Int Int) x => set.insert x (set.getD x 0 + 1)) {}
-    |>.toList
-    |>.mergeSort (fun (_, a) (_, b) => compare a b)
-    |>.take 3
-    |>.map (fun (x, _) => x)
-    |>.foldl (· * ·) 1
+def printResults (f: String -> IO (List String)) (s : String) : IO Unit := do
+  let results <- f s
+  for result in results do
+    IO.println result
 
 def main : IO Unit := do
-  let input <- readInput
-  input |> parse (· > ·) |> IO.println
-  input |> parse (· < ·) |> IO.println
+  printResults Day2.results "input/day2_real.txt"
